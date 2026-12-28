@@ -52,7 +52,8 @@ python -m unittest discover -s tests -v
 | [data/](data/README.md) | 本地数据布局、来源字段与提交限制 |
 | [docs/data-audit.md](docs/data-audit.md) | 公开数据盘点、证据缺口与最小补采需求 |
 | [docs/lab-protocol.md](docs/lab-protocol.md) | 实验设计、分组、盲法与统计验收 |
-| [notebooks/](notebooks/README.md) | 可单独运行的盲测台账和置信下限工具 |
+| [notebooks/](notebooks/README.md) | 命名规范、探索性分析和实验评估工具 |
+| [docs/worklogs/](docs/worklogs/README.md) | 每日任务记录、决策、阻塞问题与下一步计划 |
 | [scripts/](scripts/check_splits.py) | 开发数据划分检查 |
 | [tests/](tests/) | 使用模拟记录验证分组和验收临界值 |
 

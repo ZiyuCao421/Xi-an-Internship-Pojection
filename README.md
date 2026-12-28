@@ -52,7 +52,8 @@ python -m unittest discover -s tests -v
 | [data/](data/README.md) | Local data layout, provenance fields and exclusions |
 | [docs/data-audit.md](docs/data-audit.md) | Dataset inventory, evidence gaps and minimum lab request |
 | [docs/lab-protocol.md](docs/lab-protocol.md) | Collection, grouping, blinding and statistical decisions |
-| [notebooks/](notebooks/README.md) | Standalone ledger and confidence-bound calculations |
+| [notebooks/](notebooks/README.md) | Naming standard, exploratory notebooks and evaluation tools |
+| [docs/worklogs/](docs/worklogs/README.md) | Daily task records, decisions, blockers and next steps |
 | [scripts/](scripts/check_splits.py) | Development manifest checks |
 | [tests/](tests/) | Synthetic software tests for leakage and acceptance boundaries |
 

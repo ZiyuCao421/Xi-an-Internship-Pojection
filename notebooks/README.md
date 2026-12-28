@@ -2,6 +2,8 @@
 
 This directory contains Jupyter/Colab notebooks for data exploration, reproducible experiments, evaluation and reporting.
 
+Record daily notebook-related work and link to the relevant files in [daily worklogs](../docs/worklogs/README.md). / 每日 Notebook 开发进度请记录在[任务日志](../docs/worklogs/README.md)，并链接相关文件。
+
 ## Notebook naming standard / 统一命名规范
 
 **Scope / 适用范围:** All newly created project notebooks (`.ipynb`), including research, coursework, internship and personal AI/data-science projects. Use the same convention in every future project's `notebooks/` directory.
