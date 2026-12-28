@@ -47,29 +47,31 @@ python -m unittest discover -s tests -v
 
 ## Repository map
 
-| Path | Purpose |
+### Directory responsibilities
+
+| Directory | What belongs here | Current contents / status |
+| --- | --- | --- |
+| [configs/](configs/) | Reviewed, non-sensitive experiment configuration: decision duration, model revision and statistical plan | [Configuration guide](configs/README.md); parameters pending agreement |
+| [data/](data/) | Local data layout, provenance fields, manifest schema and data access instructions | [Data guide](data/README.md); raw IQ, private manifests and labels remain outside Git |
+| [docs/](docs/) | Research documentation, evidence reviews and stable experimental protocols | [Data audit](docs/data-audit.md), [lab protocol](docs/lab-protocol.md) and worklogs |
+| [docs/worklogs/](docs/worklogs/) | Daily research and development records, decisions, evidence, blockers and next steps | [Worklog guide](docs/worklogs/README.md), [daily template](docs/worklogs/TEMPLATE.md); [2026-12-28 worklog](docs/worklogs/2026-12-28.md); dated entries use `YYYY-MM-DD.md` |
+| [notebooks/](notebooks/) | Jupyter/Colab notebooks for exploratory analysis, experiments and evaluation | [Naming standard](notebooks/README.md), [ETH capture exploration](notebooks/020_starlink-uplink_eda_eth-capture-exploration.ipynb), [lab evaluation](notebooks/070_starlink-uplink_eval_lab-check.ipynb) |
+| [reports/](reports/) | Reviewed, shareable research results, aggregate figures, metrics, failure counts and limitations | [Reports guide](reports/README.md); no measured classifier results yet |
+| [scripts/](scripts/) | Standalone command-line utilities for repeatable data and project checks | [Development split checker](scripts/check_splits.py) |
+| [src/](src/) | Reusable Python implementation, kept separate from exploratory notebooks | `starlink_lab/` module structure; signal processing and models are planned |
+| [tests/](tests/) | Automated regression and unit tests using synthetic fixtures | [Lab-check tests](tests/test_lab_check.py), [split-check tests](tests/test_splits.py) |
+
+### Source-code modules
+
+The following directories under [src/starlink_lab/](src/starlink_lab/) currently contain responsibility guides. Implementation is planned rather than delivered.
+
+| Module | What belongs here |
 | --- | --- |
-| [data/](data/README.md) | Local data layout, provenance fields and exclusions |
-| [docs/data-audit.md](docs/data-audit.md) | Dataset inventory, evidence gaps and minimum lab request |
-| [docs/lab-protocol.md](docs/lab-protocol.md) | Collection, grouping, blinding and statistical decisions |
-| [notebooks/](notebooks/README.md) | Naming standard, exploratory notebooks and evaluation tools |
-| [docs/worklogs/](docs/worklogs/README.md) | Daily task records, decisions, blockers and next steps |
-| [scripts/](scripts/check_splits.py) | Development manifest checks |
-| [tests/](tests/) | Synthetic software tests for leakage and acceptance boundaries |
+| [io/](src/starlink_lab/io/README.md) | Capture metadata and IQ parsing; bounded-memory reads within valid recording segments |
+| [preprocessing/](src/starlink_lab/preprocessing/README.md) | Signal quality checks, window validation, transformations fitted on development data |
+| [baselines/](src/starlink_lab/baselines/README.md) | Energy detector, development-set threshold fitting and reference methods |
+| [features/](src/starlink_lab/features/README.md) | Time-domain statistics, relative spectral power and time-frequency representations |
+| [models/](src/starlink_lab/models/README.md) | Candidate feature classifiers and optional lightweight CNN; model training code |
+| [evaluation/](src/starlink_lab/evaluation/README.md) | Reusable scoring, metrics, confidence intervals and paired model comparisons |
 
 Keep raw data, private labels, model weights and completed ledgers outside Git. Clear notebook outputs before committing. Obtain source recordings from the original provider under its applicable terms.
-
-## Where the next code will go
-
-The directories below are reserved for implementation. Their README files define the responsibilities. Signal-processing and classifier implementations are still planned.
-
-| Directory | First deliverable |
-| --- | --- |
-| `src/starlink_lab/io/` | Segment-aware IQ reader with bounded memory and gap tests |
-| `src/starlink_lab/preprocessing/` | Quality checks and preprocessing fitted on development data |
-| `src/starlink_lab/baselines/` | Energy detector with a threshold fitted on development data |
-| `src/starlink_lab/features/` | Relative spectral power and time-domain features |
-| `src/starlink_lab/models/` | Feature classifier and optional spectrogram CNN |
-| `src/starlink_lab/evaluation/` | Versioned metrics and paired comparisons |
-| `configs/` | Non-sensitive, agreed experiment parameters |
-| `reports/` | Reviewed aggregate metrics, failure counts and limitations |

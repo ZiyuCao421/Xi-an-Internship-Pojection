@@ -47,29 +47,31 @@ python -m unittest discover -s tests -v
 
 ## 目录导航
 
-| 路径 | 内容 |
+### 文件夹职责
+
+| 文件夹 | 应存放的文件内容 | 当前内容或状态 |
+| --- | --- | --- |
+| [configs/](configs/) | 经确认的非敏感实验配置，如判定时长、模型版本、统计方案 | [配置说明](configs/README.md)；具体参数待确认 |
+| [data/](data/) | 本地数据目录布局、来源记录字段、数据清单格式及访问说明 | [数据说明](data/README.md)；原始 IQ、私有清单和真值标签不提交 Git |
+| [docs/](docs/) | 研究技术文档、证据审查、稳定的实验设计与协议 | [数据审计](docs/data-audit.md)、[实验协议](docs/lab-protocol.md)及任务日志 |
+| [docs/worklogs/](docs/worklogs/) | 每日研究与开发记录、决策、验证证据、阻塞问题和下一步计划 | [日志规范](docs/worklogs/README.md)、[每日模板](docs/worklogs/TEMPLATE.md)、[2026-12-28 工作日志](docs/worklogs/2026-12-28.md)；日志按 `YYYY-MM-DD.md` 命名 |
+| [notebooks/](notebooks/) | Jupyter/Colab 探索性分析、实验与评估笔记本 | [命名规范](notebooks/README.md)、[ETH 采集数据探索](notebooks/020_starlink-uplink_eda_eth-capture-exploration.ipynb)、[实验室评估](notebooks/070_starlink-uplink_eval_lab-check.ipynb) |
+| [reports/](reports/) | 经审核、可共享的研究成果、汇总图表、性能指标、失败轮数与结论边界 | [报告说明](reports/README.md)；尚无实测分类结果 |
+| [scripts/](scripts/) | 可独立运行的命令行工具，用于重复执行数据与项目检查 | [开发集划分检查脚本](scripts/check_splits.py) |
+| [src/](src/) | 可复用、模块化的 Python 源代码，与探索性 Notebook 分开管理 | 已建立 `starlink_lab/` 模块结构；信号处理和模型仍待实现 |
+| [tests/](tests/) | 使用模拟数据的自动化单元测试和回归测试 | [实验评估测试](tests/test_lab_check.py)、[数据划分测试](tests/test_splits.py) |
+
+### 源代码模块职责
+
+以下 [src/starlink_lab/](src/starlink_lab/) 子目录目前已建立职责说明，具体实现仍属于后续开发计划。
+
+| 模块 | 应存放的代码 |
 | --- | --- |
-| [data/](data/README.md) | 本地数据布局、来源字段与提交限制 |
-| [docs/data-audit.md](docs/data-audit.md) | 公开数据盘点、证据缺口与最小补采需求 |
-| [docs/lab-protocol.md](docs/lab-protocol.md) | 实验设计、分组、盲法与统计验收 |
-| [notebooks/](notebooks/README.md) | 命名规范、探索性分析和实验评估工具 |
-| [docs/worklogs/](docs/worklogs/README.md) | 每日任务记录、决策、阻塞问题与下一步计划 |
-| [scripts/](scripts/check_splits.py) | 开发数据划分检查 |
-| [tests/](tests/) | 使用模拟记录验证分组和验收临界值 |
+| [io/](src/starlink_lab/io/README.md) | 采集元数据及 IQ 解析、有效采集段内的限内存分块读取 |
+| [preprocessing/](src/starlink_lab/preprocessing/README.md) | 信号质量检查、有效窗口验证、仅用开发数据拟合的预处理 |
+| [baselines/](src/starlink_lab/baselines/README.md) | 能量检测器、开发集阈值拟合及其他基准方法 |
+| [features/](src/starlink_lab/features/README.md) | 时域统计量、相对频谱功率及时频表征的提取 |
+| [models/](src/starlink_lab/models/README.md) | 人工特征分类器、可选轻量 CNN 及模型训练代码 |
+| [evaluation/](src/starlink_lab/evaluation/README.md) | 可复用的计分方法、评价指标、置信区间及配对模型比较 |
 
-原始 IQ、真值映射、模型权重和填写后的台账保存在本地。提交前清空 Notebook 输出。公开数据按原提供方条款获取和使用。
-
-## 后续代码放在哪里
-
-以下目录已经建立，目录内的 README 约定各模块职责。信号处理与分类模型的实现仍待开发。
-
-| 目录 | 首个交付内容 |
-| --- | --- |
-| `src/starlink_lab/io/` | 按采集段分块读取 IQ，验证不会跨越缺采区间 |
-| `src/starlink_lab/preprocessing/` | 数据质量检查与只用开发集拟合的预处理 |
-| `src/starlink_lab/baselines/` | 在开发集确定阈值的能量检测器 |
-| `src/starlink_lab/features/` | 相对频谱能量和时域统计特征 |
-| `src/starlink_lab/models/` | 人工特征分类器及可选的时频图 CNN |
-| `src/starlink_lab/evaluation/` | 版本化评价指标及配对模型对照 |
-| `configs/` | 经确认且不含敏感数据的实验参数 |
-| `reports/` | 审核后的汇总指标、失败轮数和结论边界 |
+原始 IQ、真值映射、模型权重和填写后的台账保存在本地或私有环境中，不提交 Git。提交前清空 Notebook 输出。公开数据按原提供方条款获取和使用。
