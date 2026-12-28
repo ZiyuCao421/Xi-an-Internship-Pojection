@@ -2,7 +2,7 @@
 
 This repository is an internship research workspace for storing, analysing and documenting project work.
 
-[中文说明](README.zh-CN.md) · [Data audit](docs/data-audit.md) · [Lab protocol](docs/lab-protocol.md) · [Evaluation notebook](notebooks/Starlink_Lab_Check.ipynb)
+[中文说明](README.zh-CN.md) · [Data audit](docs/data-audit.md) · [Lab protocol](docs/lab-protocol.md) · [Evaluation notebook](notebooks/070_starlink-uplink_eval_lab-check.ipynb)
 
 Can a classifier tell a Starlink uplink from another real signal of comparable power when the lab records a fresh session?
 
@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-- **Inspect metadata or score a blind test.** Open [Starlink_Lab_Check.ipynb](notebooks/Starlink_Lab_Check.ipynb) in Colab or Jupyter. The instructions are in Chinese. Running the default cells creates an empty local ledger and prints design calculations. Leave `AUDIT_OK = False` until the evaluator has checked provenance and independence.
+- **Inspect metadata or score a blind test.** Open [070_starlink-uplink_eval_lab-check.ipynb](notebooks/070_starlink-uplink_eval_lab-check.ipynb) in Colab or Jupyter. The instructions are in Chinese. Running the default cells creates an empty local ledger and prints design calculations. Leave `AUDIT_OK = False` until the evaluator has checked provenance and independence.
 - **Check a development split.** Prepare the [private manifest](data/README.md), then run `python scripts/check_splits.py data/private/manifest.csv`. The checker reports shared IDs across partitions. It cannot verify how those IDs were assigned.
 
 ## Experiment plan
@@ -52,7 +52,7 @@ python -m unittest discover -s tests -v
 | [data/](data/README.md) | Local data layout, provenance fields and exclusions |
 | [docs/data-audit.md](docs/data-audit.md) | Dataset inventory, evidence gaps and minimum lab request |
 | [docs/lab-protocol.md](docs/lab-protocol.md) | Collection, grouping, blinding and statistical decisions |
-| [notebooks/](notebooks/Starlink_Lab_Check.ipynb) | Standalone ledger and confidence-bound calculations |
+| [notebooks/](notebooks/README.md) | Standalone ledger and confidence-bound calculations |
 | [scripts/](scripts/check_splits.py) | Development manifest checks |
 | [tests/](tests/) | Synthetic software tests for leakage and acceptance boundaries |
 

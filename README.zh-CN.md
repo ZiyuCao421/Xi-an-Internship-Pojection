@@ -2,7 +2,7 @@
 
 该项目用于储存、分析、撰写相关项目的报告。
 
-[English](README.md) · [数据审核](docs/data-audit.md) · [实验协议](docs/lab-protocol.md) · [验收 Notebook](notebooks/Starlink_Lab_Check.ipynb)
+[English](README.md) · [数据审核](docs/data-audit.md) · [实验协议](docs/lab-protocol.md) · [验收 Notebook](notebooks/070_starlink-uplink_eval_lab-check.ipynb)
 
 同一套实验室设备重新采集一批信号后，模型能否区分 Starlink 上行信号与功率相近的其他真实信号？
 
@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-- **核对元数据或评估盲测结果**。在 Colab 或 Jupyter 打开 [验收 Notebook](notebooks/Starlink_Lab_Check.ipynb)。默认运行会生成空白台账，并显示统计设计计算。评测人审核真值与独立性前，保持 `AUDIT_OK = False`。
+- **核对元数据或评估盲测结果**。在 Colab 或 Jupyter 打开 [验收 Notebook](notebooks/070_starlink-uplink_eval_lab-check.ipynb)。默认运行会生成空白台账，并显示统计设计计算。评测人审核真值与独立性前，保持 `AUDIT_OK = False`。
 - **检查数据泄漏**。按[数据清单说明](data/README.md)准备本地文件，运行 `python scripts/check_splits.py data/private/manifest.csv`。脚本只检查编号冲突，仍需人工核实记录是否真正独立。
 
 ## 实验顺序
@@ -52,7 +52,7 @@ python -m unittest discover -s tests -v
 | [data/](data/README.md) | 本地数据布局、来源字段与提交限制 |
 | [docs/data-audit.md](docs/data-audit.md) | 公开数据盘点、证据缺口与最小补采需求 |
 | [docs/lab-protocol.md](docs/lab-protocol.md) | 实验设计、分组、盲法与统计验收 |
-| [notebooks/](notebooks/Starlink_Lab_Check.ipynb) | 可单独运行的盲测台账和置信下限工具 |
+| [notebooks/](notebooks/README.md) | 可单独运行的盲测台账和置信下限工具 |
 | [scripts/](scripts/check_splits.py) | 开发数据划分检查 |
 | [tests/](tests/) | 使用模拟记录验证分组和验收临界值 |
 
