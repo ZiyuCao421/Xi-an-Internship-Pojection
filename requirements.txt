@@ -1,0 +1,2 @@
+# Notebook statistics and regression tests. The split checker uses the standard library.
+scipy==1.17.0
