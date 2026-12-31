@@ -2,7 +2,7 @@
 
 该项目用于储存、分析、撰写相关项目的报告。
 
-[English](README.md) · [数据审核](docs/data-audit.md) · [实验协议](docs/lab-protocol.md) · [验收 Notebook](notebooks/0701_starlink-uplink_eval_lab-check.ipynb)
+[English](README.md) · [数据审核](docs/data-audit.md) · [实验协议](docs/lab-protocol.md) · [验收 Notebook](notebooks/0301_starlink-uplink_eval_lab-check.ipynb)
 
 同一套实验室设备重新采集一批信号后，模型能否区分 Starlink 上行信号与功率相近的其他真实信号？
 
@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-- **核对元数据或评估盲测结果**。在 Colab 或 Jupyter 打开 [验收 Notebook](notebooks/0701_starlink-uplink_eval_lab-check.ipynb)。默认运行会生成空白台账，并显示统计设计计算。评测人审核真值与独立性前，保持 `AUDIT_OK = False`。
+- **核对元数据或评估盲测结果**。在 Colab 或 Jupyter 打开 [验收 Notebook](notebooks/0301_starlink-uplink_eval_lab-check.ipynb)。默认运行会生成空白台账，并显示统计设计计算。评测人审核真值与独立性前，保持 `AUDIT_OK = False`。
 - **检查数据泄漏**。按[数据清单说明](data/README.md)准备本地文件，运行 `python scripts/check_splits.py data/private/manifest.csv`。脚本只检查编号冲突，仍需人工核实记录是否真正独立。
 
 ## 实验顺序
@@ -55,7 +55,7 @@ python -m unittest discover -s tests -v
 | [data/](data/) | 本地数据目录布局、来源记录字段、数据清单格式及访问说明 | [数据说明](data/README.md)；原始 IQ、私有清单和真值标签不提交 Git |
 | [docs/](docs/) | 研究技术文档、证据审查、稳定的实验设计与协议 | [数据审计](docs/data-audit.md)、[实验协议](docs/lab-protocol.md)及任务日志 |
 | [docs/worklogs/](docs/worklogs/) | 每日研究与开发记录、决策、验证证据、阻塞问题和下一步计划 | [日志规范](docs/worklogs/README.md)、[每日模板](docs/worklogs/TEMPLATE.md)、[2026-12-28 工作日志](docs/worklogs/2026-12-28.md)；日志按 `YYYY-MM-DD.md` 命名 |
-| [notebooks/](notebooks/) | Jupyter/Colab 探索性分析、实验与评估笔记本 | [命名规范](notebooks/README.md)、[ETH 采集数据探索](notebooks/0201_starlink-uplink_eda_eth-capture-exploration.ipynb)、[弱标签可行性](notebooks/0401_starlink-uplink_feature_eth-weak-labels.ipynb)、[实验室评估](notebooks/0701_starlink-uplink_eval_lab-check.ipynb) |
+| [notebooks/](notebooks/) | Jupyter/Colab 探索性分析、实验与评估笔记本 | [命名规范](notebooks/README.md)、[ETH 采集数据探索](notebooks/0101_starlink-uplink_eda_eth-capture-exploration.ipynb)、[弱标签可行性](notebooks/0201_starlink-uplink_feature_eth-weak-labels.ipynb)、[实验室评估](notebooks/0301_starlink-uplink_eval_lab-check.ipynb) |
 | [reports/](reports/) | 经审核、可共享的研究成果、汇总图表、性能指标、失败轮数与结论边界 | [报告说明](reports/README.md)；尚无实测分类结果 |
 | [scripts/](scripts/) | 可独立运行的命令行工具，用于重复执行数据与项目检查 | [开发集划分检查脚本](scripts/check_splits.py) |
 | [src/](src/) | 可复用、模块化的 Python 源代码，与探索性 Notebook 分开管理 | 已建立 `starlink_lab/` 模块结构；信号处理和模型仍待实现 |

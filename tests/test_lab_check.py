@@ -10,7 +10,7 @@ import unittest
 
 from scipy.stats import binomtest
 
-NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "0701_starlink-uplink_eval_lab-check.ipynb"
+NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "0301_starlink-uplink_eval_lab-check.ipynb"
 
 
 def run_notebook():
