@@ -23,3 +23,5 @@ Reconcile the published inventory with available evidence. The initial audit lis
 - Establish an energy baseline before comparing feature models or a CNN. Fit thresholds and preprocessing on development data only. Keep blind truth with the evaluator.
 - Run `python -m unittest discover -s tests -v`. For a local manifest also run `python scripts/check_splits.py data/private/manifest.csv`. Report what ran, what remains unverified and why.
 - Keep raw IQ, private manifests, label mappings, filled ledgers and weights out of Git. Clear notebook outputs. Keep both README versions aligned when scope or status changes.
+
+- Follow [the notebook naming standard](notebooks/README.md): `CCVV_<project>_<stage>_<task>.ipynb`, with two chapter digits and two generation digits. Place project notebooks under `notebooks/`; maintain links and the notebook index when migrating filenames. / Notebook 遵循四位章节及代数编号，统一放入 `notebooks/`，迁移时更新引用和索引。

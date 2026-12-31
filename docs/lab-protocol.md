@@ -1,6 +1,6 @@
 # Proposed offline lab protocol
 
-[Project home](../README.md) · [Evidence review](data-audit.md) · [Scoring notebook](../notebooks/070_starlink-uplink_eval_lab-check.ipynb)
+[Project home](../README.md) · [Evidence review](data-audit.md) · [Scoring notebook](../notebooks/0701_starlink-uplink_eval_lab-check.ipynb)
 
 **Decision pending lab agreement.** The endpoint is the probability that a new, independent round passes every required state under a fixed sampling protocol. A session-level reference supports a session-level decision only.
 

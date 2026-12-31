@@ -2,7 +2,7 @@
 
 This repository is an internship research workspace for storing, analysing and documenting project work.
 
-[中文说明](README.zh-CN.md) · [Data audit](docs/data-audit.md) · [Lab protocol](docs/lab-protocol.md) · [Evaluation notebook](notebooks/070_starlink-uplink_eval_lab-check.ipynb)
+[中文说明](README.zh-CN.md) · [Data audit](docs/data-audit.md) · [Lab protocol](docs/lab-protocol.md) · [Evaluation notebook](notebooks/0701_starlink-uplink_eval_lab-check.ipynb)
 
 Can a classifier tell a Starlink uplink from another real signal of comparable power when the lab records a fresh session?
 
@@ -33,7 +33,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-- **Inspect metadata or score a blind test.** Open [070_starlink-uplink_eval_lab-check.ipynb](notebooks/070_starlink-uplink_eval_lab-check.ipynb) in Colab or Jupyter. The instructions are in Chinese. Running the default cells creates an empty local ledger and prints design calculations. Leave `AUDIT_OK = False` until the evaluator has checked provenance and independence.
+- **Inspect metadata or score a blind test.** Open [0701_starlink-uplink_eval_lab-check.ipynb](notebooks/0701_starlink-uplink_eval_lab-check.ipynb) in Colab or Jupyter. The instructions are in Chinese. Running the default cells creates an empty local ledger and prints design calculations. Leave `AUDIT_OK = False` until the evaluator has checked provenance and independence.
 - **Check a development split.** Prepare the [private manifest](data/README.md), then run `python scripts/check_splits.py data/private/manifest.csv`. The checker reports shared IDs across partitions. It cannot verify how those IDs were assigned.
 
 ## Experiment plan
@@ -55,7 +55,7 @@ python -m unittest discover -s tests -v
 | [data/](data/) | Local data layout, provenance fields, manifest schema and data access instructions | [Data guide](data/README.md); raw IQ, private manifests and labels remain outside Git |
 | [docs/](docs/) | Research documentation, evidence reviews and stable experimental protocols | [Data audit](docs/data-audit.md), [lab protocol](docs/lab-protocol.md) and worklogs |
 | [docs/worklogs/](docs/worklogs/) | Daily research and development records, decisions, evidence, blockers and next steps | [Worklog guide](docs/worklogs/README.md), [daily template](docs/worklogs/TEMPLATE.md); [2026-12-28 worklog](docs/worklogs/2026-12-28.md); dated entries use `YYYY-MM-DD.md` |
-| [notebooks/](notebooks/) | Jupyter/Colab notebooks for exploratory analysis, experiments and evaluation | [Naming standard](notebooks/README.md), [ETH capture exploration](notebooks/020_starlink-uplink_eda_eth-capture-exploration.ipynb), [lab evaluation](notebooks/070_starlink-uplink_eval_lab-check.ipynb) |
+| [notebooks/](notebooks/) | Jupyter/Colab notebooks for exploratory analysis, experiments and evaluation | [Naming standard](notebooks/README.md), [ETH capture exploration](notebooks/0201_starlink-uplink_eda_eth-capture-exploration.ipynb), [weak-label feasibility](notebooks/0401_starlink-uplink_feature_eth-weak-labels.ipynb), [lab evaluation](notebooks/0701_starlink-uplink_eval_lab-check.ipynb) |
 | [reports/](reports/) | Reviewed, shareable research results, aggregate figures, metrics, failure counts and limitations | [Reports guide](reports/README.md); no measured classifier results yet |
 | [scripts/](scripts/) | Standalone command-line utilities for repeatable data and project checks | [Development split checker](scripts/check_splits.py) |
 | [src/](src/) | Reusable Python implementation, kept separate from exploratory notebooks | `starlink_lab/` module structure; signal processing and models are planned |
